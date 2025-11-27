@@ -1,0 +1,92 @@
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url(imgs/gotham.jpg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 50px;
+    text-shadow: 2px 2px 5px rgb(146, 39, 39);
+}
+
+
+.bom {
+    
+   display: block;
+   color: #fdfdfd88;
+   opacity: 70%;
+   margin: 10px ;
+    clear: both;
+}   
+
+div {
+    background-image: linear-gradient(slategrey, rgb(43, 39, 39));
+    opacity: 90%;
+    width: 70%;
+    margin: 10px auto;
+    border-radius: 10px;
+    border: 2px solid black;
+    box-sizing: border-box;
+    clear: both;
+    overflow: auto;
+}
+
+div p imag {
+    float: left;
+   
+}
+
+
+header, footer {
+  background: #0d6efd;
+  color: rgb(8, 3, 3);
+  padding: 1rem;
+  text-align: center;
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+contentacontainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.favorite-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #ffc107;
+    padding: 4px 8px;
+    font-size: 1rem;
+    line-height: 1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.favorite-btn.favorited {
+    background: rgba(255,193,7,0.15);
+    border-color: rgba(255,193,7,0.5);
+    color: #ffdd57;
+}
+    main.container {
+      background: rgba(0,0,0,0.55);
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      max-width: 1100px;
+    }
+

@@ -1,0 +1,49 @@
+{
+    "usuarios": [
+      {
+        "id": "1",
+        "login": "admin",
+        "senha": "123",
+        "nome": "Administrador",
+        "email": "admin@site.com",
+        "admin": true,
+        "favoritos": []
+      },
+      {
+        "id": "2",
+        "login": "user",
+        "senha": "123",
+        "nome": "Usuário comum",
+        "email": "user@site.com",
+        "admin": false,
+        "favoritos": []
+      }
+    ],
+  
+    "itens": [
+      {
+        "id": 1,
+        "titulo": "Batman 1989",
+        "descricao": "O clássico de Tim Burton.",
+        "imagem": "imgs/batmanAnos80.jpeg",
+        "destaque": true,
+        "bilheteria": 411.6
+      },
+      {
+        "id": 2,
+        "titulo": "The Dark Knight",
+        "descricao": "Uma obra-prima do cinema.",
+        "imagem": "imgs/batmanAnos2000.jpg",
+        "destaque": true,
+        "bilheteria": 1006.1
+      },
+      {
+        "id": 3,
+        "titulo": "The Batman",
+        "descricao": "Uma nova visão sombria.",
+        "imagem": "imgs/BatmanRp2020.jpg",
+        "destaque": false,
+        "bilheteria": 772.3
+      }
+    ]
+  }

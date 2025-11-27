@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Saga do Batman nos Cinemas</title>
+    <link rel="stylesheet" href="Doques.css">
+
+  <!-- Bootstrap CSS -->
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+    rel="stylesheet"
+  />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* --- Página / Layout --- */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: url(/public/imgs/gotham.jpg ) center/cover no-repeat;
+      color: #fff;
+      margin: 0;
+      padding-bottom: 60px;
+    }
+
+    main.container {
+      background: rgba(0,0,0,0.55);
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      max-width: 1100px;
+    }
+
+    h1#titulo {
+      text-align: center;
+      margin-top: 20px;
+      color: #fff;
+      text-shadow: 2px 2px 6px #000;
+    }
+
+    /* --- Carousel --- */
+    .carousel-caption {
+      background: rgba(0,0,0,0.55);
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .carousel-caption h5 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .carousel-caption p {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .carousel-item img {
+      max-height: 500px;
+      object-fit: cover;
+      filter: brightness(80%);
+    }
+
+    /* --- Cards list --- */
+    .card-custom {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #fff;
+    }
+
+    /* --- Gráfico (card) --- */
+    .chart-card {
+      background: rgba(255,255,255,0.04);
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 400px !important;
+    }
+
+    .nota {
+      margin-top: 10px;
+      color: #ddd;
+      font-size: 0.9rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .carousel-item img { max-height: 320px; }
+      canvas { height: 300px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="titulo">A saga do Batman nos cinemas</h1>
+
+  <main class="container">
+    <!-- CARROSSEL BOOTSTRAP -->
+    <div id="carouselDestaques" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner" id="carousel-inner">
+        <!-- Slides serão inseridos via JavaScript -->
+      </div>
+
+      <!-- controles (opcional) -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestaques" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselDestaques" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+      </button>
+    </div>
+
+    <!-- Texto explicativo / conteúdo da página -->
+    <section class="mb-4 text-white-50">
+      <p>
+        O personagem Batman ganhou grande destaque no cinema a partir do final dos anos 80...
+        Clique nos destaques acima para saber mais ou use os cards abaixo.
+      </p>
+    </section>
+    <!-- Barra de busca -->
+     <section class="mb-3">
+     <div class="input-group">
+      <input id="search-input" type="search" class="form-control" placeholder="Pesquisar filmes, diretor ou ator..." aria-label="Pesquisar">
+       <button id="clear-search" class="btn btn-outline-light" type="button" title="Limpar pesquisa">✕</button>
+     </div>
+     <small id="search-info" class="text-white-50 d-block mt-1" style="display:none;">Nenhum resultado encontrado.</small>
+   </section>
+
+    <!-- Lista de seções (ex: anos 80 / 2000 / atual) -->
+    <section class="row g-3">
+      <div class="col-md-4">
+        <div id = "favoritos-list"></div>
+        <div class="card card-custom p-3">
+            <h5>Meus Favoritos</h5>
+            <div id="favoritos-list" class="d-flex gap-2 flex-wrap"></div>
+          <img src="/public/imgs/Bat-1.webp" class="img-fluid rounded" alt="Batman anos 80">
+          
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mt-2">Batman nos anos 80</h5>
+          <button class="favorite-btn" data-id="1" aria-label="Favoritar">☆</button>
+          </div>
+          <p>Nos anos 80, Tim Burton dirigiu dois filmes que marcaram a virada do herói para um tom mais sombrio.</p>
+          <a class="btn btn-sm btn-primary" href="detalhe.html?id=1">Ver detalhes</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom p-3">
+          <img src="/public/imgs/Bat-2.webp" class="img-fluid rounded" alt="Batman anos 2000">
+          <h5 class="mt-2">Batman anos 2000</h5>
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mt-2">Batman anos 2000</h5>
+             <button class="favorite-btn" data-id="2" aria-label="Favoritar">☆</button>
+          </div>
+          <p>A Trilogia O Cavaleiro das Trevas trouxe realismo e profundidade psicológica.</p>
+          <a class="btn btn-sm btn-primary" href="detalhe.html?id=2">Ver detalhes</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card card-custom p-3">
+          <img src="/public/imgs/Bat-3.webp" class="img-fluid rounded" alt="Batman Atual">
+          <h5 class="mt-2">Batman Atual</h5>
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="mt-2">Batman Atual</h5>
+             <button class="favorite-btn" data-id="3" aria-label="Favoritar">☆</button>
+          </div>
+          <p>The Batman (2022) apresenta um herói jovem e investigativo, em um tom noir.</p>
+          <a class="btn btn-sm btn-primary" href="detalhe.html?id=3">Ver detalhes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO -->
+    <section class="chart-card mt-4">
+      <h4>Arrecadação mundial (bilheteria)</h4>
+      <canvas id="bilheteriaChart"></canvas>
+      <p class="nota">Valores aproximados em <strong>milhões de US$</strong>. Fontes: Wikipedia (valores arredondados).</p>
+    </section>
+  </main>
+
+  <!-- Chart.js UMD (funciona bem abrindo localmente) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- dados dos filmes + preenchimento do carrossel e do gráfico -->
+  <script>
+    // dados principais (usados para o carrossel e cards)
+    const filmes = [
+      {
+        id: 1,
+        titulo: "Batman nos anos 80",
+        diretor: "Tim Burton",
+        ator: "Michael Keaton",
+        imagem: "imgs/bat-1.webp",
+        descricao: "Nos anos 80, Tim Burton dirigiu dois filmes que marcaram a virada do herói para um tom mais sombrio.",
+        detalhes: `Batman (1989) e Batman: O Retorno (1992) definiram o estilo gótico e sombrio do personagem.`,
+        viloes: ["Coringa", "Pinguim", "Mulher-Gato"]
+      },
+      {
+        id: 2,
+        titulo: "Batman anos 2000",
+        diretor: "Christopher Nolan",
+        ator: "Christian Bale",
+        imagem: "imgs/bat-2.webp",
+        descricao: "A Trilogia O Cavaleiro das Trevas trouxe realismo e profundidade psicológica.",
+        detalhes: `Trilogia: Batman Begins (2005), O Cavaleiro das Trevas (2008) e O Cavaleiro das Trevas Ressurge (2012).`,
+        viloes: ["Espantalho", "Ra's al Ghul", "Coringa", "Duas-Caras", "Bane"]
+      },
+      {
+        id: 3,
+        titulo: "Batman Atual",
+        diretor: "Matt Reeves",
+        ator: "Robert Pattinson",
+        imagem: "imgs/bat-3.webp",
+        descricao: "The Batman (2022) apresenta um herói jovem e investigativo, em um tom noir.",
+        detalhes: `O Charada é o vilão principal, e a Mulher-Gato aparece como aliada e interesse romântico.`,
+        viloes: ["Charada", "Mulher-Gato", "Pinguim", "Coringa"]
+      }
+    ];
+
+    // --- Preenche o carousel (Bootstrap) ---
+    const carouselInner = document.getElementById('carousel-inner');
+
+    filmes.forEach((f, i) => {
+      const item = document.createElement('div');
+      item.className = 'carousel-item' + (i === 0 ? ' active' : '');
+      item.innerHTML = `
+        <img src="${f.imagem}" class="d-block w-100" alt="${f.titulo}">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>${f.titulo}</h5>
+          <p>${f.descricao}</p>
+          <a href="detalhe.html?id=${f.id}" class="btn btn-sm btn-light mt-2">Ver detalhes</a>
+        </div>
+      `;
+      carouselInner.appendChild(item);
+    });
+
+    // --- Pesquisa / filtro integrado (carousel + cards estáticos) ---
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search');
+    const searchInfo = document.getElementById('search-info');
+
+    function normalize(text) {
+      return (text || '').toString().toLowerCase();
+    }
+
+    function filterAll(query) {
+      const q = normalize(query);
+
+      // 1) Filtrar carousel (oculta slides que não contenham o texto)
+      document.querySelectorAll('#carousel-inner .carousel-item').forEach(slide => {
+        const txt = normalize(slide.innerText);
+        slide.style.display = q === '' || txt.includes(q) ? '' : 'none';
+      });
+
+      // 2) Filtrar cards (cada card-custom está dentro de .col-*)
+      const cardsCol = document.querySelectorAll('section.row .col-md-4');
+      let visibleCount = 0;
+      cardsCol.forEach(col => {
+        const card = col.querySelector('.card-custom');
+        if (!card) return;
+        const txt = normalize(card.innerText + ' ' + (card.dataset || {}).tags || '');
+        const show = q === '' || txt.includes(q);
+        col.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      // 3) Mostrar mensagem se nenhum resultado
+      if (q !== '' && visibleCount === 0) {
+        searchInfo.style.display = 'block';
+        searchInfo.textContent = 'Nenhum resultado encontrado.';
+      } else {
+        searchInfo.style.display = 'none';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => filterAll(e.target.value));
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterAll('');
+        searchInput.focus();
+      });
+    }
+
+    // inicializa sem filtro
+    filterAll('');
+
+    // --- Dados para o gráfico (bilheteria) ---
+    // Usei 4 filmes para comparação — valores em milhões de US$
+    const bilheteriaDados = [
+      { nome: 'Batman (1989)', bilheteria: 411.6 },
+      { nome: 'The Dark Knight (2008)', bilheteria: 1006.1 },
+      { nome: 'The Dark Knight Rises (2012)', bilheteria: 1081.2 },
+      { nome: 'The Batman (2022)', bilheteria: 772.3 }
+    ];
+
+    const labels = bilheteriaDados.map(d => d.nome);
+    const dataValues = bilheteriaDados.map(d => d.bilheteria);
+
+    // --- Cria o gráfico (Chart.js) ---
+    const ctx = document.getElementById('bilheteriaChart').getContext('2d');
+
+    const config = {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Bilheteria mundial (milhões US$)',
+          data: dataValues,
+          backgroundColor: [
+            'rgba(54, 162, 235, 0.6)',
+            'rgba(255, 159, 64, 0.6)',
+            'rgba(75, 192, 192, 0.6)',
+            'rgba(153, 102, 255, 0.6)'
+          ],
+          borderColor: [
+            'rgba(54, 162, 235, 1)',
+            'rgba(255, 159, 64, 1)',
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Milhões de US$'
+            }
+          }
+        },
+        plugins: {
+          legend: { display: true, position: 'top' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.parsed.y + ' milhões de US$';
+              }
+            }
+          }
+        }
+      }
+    };
+
+    const bilheteriaChart = new Chart(ctx, config);
+  </script>
+
+  
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
